@@ -1,62 +1,57 @@
-# Iris Classification Neural Network
+# Iris Flower Classifier
 
-A PyTorch implementation of a neural network classifier for the famous Iris dataset. This project demonstrates basic machine learning concepts including data preprocessing, neural network architecture, and model evaluation.
+[![CI](https://github.com/rajshaurya2005/Iris-Flower-Classifier/actions/workflows/ci.yml/badge.svg)](https://github.com/rajshaurya2005/Iris-Flower-Classifier/actions/workflows/ci.yml)
 
-## Overview
+A compact PyTorch example that classifies iris flowers from four measured features. It demonstrates a reproducible data split, training-only feature scaling, a feedforward neural network, and held-out evaluation.
 
-The Iris dataset contains 150 samples of iris flowers with 4 features (sepal length, sepal width, petal length, petal width) across 3 species (Setosa, Versicolor, Virginica). This neural network achieves high classification accuracy using a simple feedforward architecture.
+## Results
 
-## Features
+The script reports training loss and validation loss/accuracy every 50 epochs, then prints test accuracy. Results can vary slightly by platform and dependency versions; the test set is held out from training and validation.
 
-- Data loading from scikit-learn's built-in Iris dataset
-- Preprocessing pipeline with standardization
-- Neural network with 3 fully connected layers
-- Training with validation monitoring
-- Complete evaluation on test set
+## Dataset
 
-## Model Architecture
+The project uses the Iris dataset packaged with scikit-learn: 150 samples, four measurements (sepal length and width, petal length and width), and three classes (Setosa, Versicolor, Virginica). The split is stratified into 90 training, 30 validation, and 30 test samples. `StandardScaler` is fit on the training data only, then applied to validation and test data.
 
-- Input layer: 4 features
-- Hidden layer 1: 16 neurons with ReLU activation
-- Hidden layer 2: 8 neurons with ReLU activation  
-- Output layer: 3 neurons (one per class)
-- Dropout regularization (0.2) applied after each hidden layer
+## Install
 
-## Installation
+Requires Python 3.10 or later. Create and activate a virtual environment, then install the package and development tools:
 
-1. Clone this repository
-2. Install dependencies:
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+python -m pip install --upgrade pip
+python -m pip install -e '.[dev]'
 ```
 
-## Usage
+## Run
 
-Run the training script:
 ```bash
-python FlowerClassifier.py
+python -m iris_classifier
 ```
 
-The script will:
-1. Load and split the Iris dataset (60% train, 20% validation, 20% test)
-2. Preprocess features using StandardScaler
-3. Train the neural network for 200 epochs
-4. Display training progress every 50 epochs
-5. Evaluate final performance on the test set
+The defaults use seed 42, batch size 16, learning rate 0.001, and 200 epochs. Override them with flags, for example:
 
-## Expected Results
+```bash
+python -m iris_classifier --epochs 100 --batch-size 16 --seed 7
+```
 
-The model typically achieves 95%+ accuracy on the test set. Training progress is displayed showing train loss, validation loss, and validation accuracy.
+## Model
 
-## Dataset Split
+The network maps four standardized features through fully connected layers with 16 and 8 units, ReLU activations, and dropout (0.2), then returns three class scores. It is trained with cross-entropy loss and Adam. See [the architecture notes](docs/architecture.md) for the data and training flow.
 
-- Training: 90 samples (60%)
-- Validation: 30 samples (20%) 
-- Test: 30 samples (20%)
+## Development
 
-## Requirements
+```bash
+pytest
+ruff check .
+```
 
-- Python 3.7+
-- PyTorch 2.0+
-- scikit-learn 1.3+
-- NumPy 1.24+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow. Report bugs through GitHub Issues. For security concerns, see [SECURITY.md](SECURITY.md).
+
+## Project status and limitations
+
+This is an educational baseline, not a production inference service. The script trains from scratch, does not save a model artifact, and is intended for the bundled Iris dataset. Its small test set means reported accuracy is a coarse estimate.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
